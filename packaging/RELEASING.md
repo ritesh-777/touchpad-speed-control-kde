@@ -4,7 +4,7 @@ Change `VERSION`, commit, then tag it:
 
     git tag v0.2.0 && git push origin v0.2.0
 
-GitHub Actions builds the `.tar.gz` that `install.sh` downloads, the `.deb` and the `.rpm`, installs them on clean systems, and publishes the release. With the signing key below it also updates the apt repository. COPR and the AUR are not set up yet; the steps are below.
+GitHub Actions builds the `.tar.gz` that `install.sh` downloads, the `.deb` and the `.rpm`, installs them on clean systems, and publishes the release. With the signing key below it also updates the apt repository. The AUR is not set up yet; the steps are below.
 
 ## Once, for Debian and Ubuntu
 
@@ -14,14 +14,6 @@ GitHub Actions builds the `.tar.gz` that `install.sh` downloads, the `.deb` and 
 4. In the repository settings, set Pages > Source to GitHub Actions, and allow `v*` tags in the `github-pages` environment.
 
 Keep a private backup of the key. If it is lost, users have to install the next version by hand.
-
-## Once, for Fedora
-
-1. Sign in at https://copr.fedorainfracloud.org with a Fedora account and make a project named `touchpad-speed-control-kde`. If your Fedora name is not `ritesh-777`, correct it in `packaging/touchpad-speed-control-kde.spec`.
-2. Add a package with the source type SCM: the clone URL `https://github.com/ritesh-777/touchpad-speed-control-kde`, the build method `make srpm`, and automatic rebuilds on.
-3. Copy the GitHub webhook address from the project's Settings > Integrations into the GitHub repository's Settings > Webhooks. Send only "Branch or tag creation" events, so that a tag starts a build and an ordinary commit does not.
-
-COPR can only read the repository once it is public.
 
 ## Once, for Arch (optional)
 

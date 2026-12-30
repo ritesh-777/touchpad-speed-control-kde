@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds dist/*.tar.gz, which install.sh downloads, and dist/*.deb. With packaging/key.asc present, the package also adds the
-# update repository, so apt finds new versions. COPR builds the rpm (srpm.sh).
+# update repository, so apt finds new versions. srpm.sh is for the rpm.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
 NAME=touchpad-speed-control-kde VERSION=$(cat VERSION) SITE=${SITE:-https://ritesh-777.github.io/touchpad-speed-control-kde}

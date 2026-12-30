@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the source rpm that COPR builds from: srpm.sh <output folder>
+# Makes the source rpm: srpm.sh <output folder>
 set -euo pipefail
 OUT=$(readlink -f "$1"); cd "$(dirname "$(readlink -f "$0")")/.."
 V=$(cat VERSION); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
