@@ -21,8 +21,6 @@ finger movement. This matches them to one speed that you choose.
 
 %install
 bash packaging/files.sh %{buildroot} %{_qt6_plugindir}
-# The same file "dnf copr enable" makes, so an rpm from GitHub also gets updates.
-install -Dm644 packaging/copr.repo %{buildroot}%{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:ritesh-777:touchpad-speed-control-kde.repo
 
 %check
 make test
@@ -38,7 +36,6 @@ fi
 %files
 %license LICENSE
 %doc README.md
-%config(noreplace) %{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:ritesh-777:touchpad-speed-control-kde.repo
 %{_bindir}/touchpad-speed-control-kde
 /usr/lib/touchpad-speed-control-kde/
 /usr/lib/systemd/user/touchpad-speed-control-kde.service

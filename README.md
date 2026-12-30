@@ -31,9 +31,9 @@ cd touchpad-speed-control-kde
 
 This builds it, so it needs a C++ compiler, `make` and the libsystemd headers (`g++ make libsystemd-dev` on Debian, `gcc-c++ make systemd-devel` on Fedora). The page in System Settings also needs the Qt 6 and KDE Frameworks 6 headers.
 
-### Debian Package
+### Packages
 
-The [releases page](https://github.com/ritesh-777/touchpad-speed-control-kde/releases) also has a `.deb`. Log out and back in after installing it.
+The [releases page](https://github.com/ritesh-777/touchpad-speed-control-kde/releases) also has a `.deb` for Debian and an `.rpm` for Fedora. Log out and back in after installing one. They do not update by themselves.
 
 ### Uninstalling
 
@@ -41,7 +41,7 @@ The [releases page](https://github.com/ritesh-777/touchpad-speed-control-kde/rel
 ~/.local/share/touchpad-speed-control-kde/uninstall.sh
 ```
 
-If you installed the `.deb`, remove the `touchpad-speed-control-kde` package instead.
+If you installed a package, remove the `touchpad-speed-control-kde` package instead.
 
 ## Use
 

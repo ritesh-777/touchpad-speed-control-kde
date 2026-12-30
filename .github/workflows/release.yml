@@ -33,27 +33,47 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  rpm:
+    runs-on: ubuntu-24.04
+    container: fedora:latest
+    steps:
+      - run: dnf install -yq git rpm-build make gcc-c++ systemd-devel pkgconf-pkg-config qt6-rpm-macros qt6-qtbase-devel qt6-qtdeclarative-devel kf6-kcmutils-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-ki18n-devel
+      - uses: actions/checkout@v4
+      - run: mkdir out dist && bash packaging/srpm.sh out && rpmbuild --rebuild --define "_rpmdir $PWD/out" out/*.src.rpm && cp out/x86_64/touchpad-speed-control-kde-[0-9]*.rpm dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-rpm
+          path: dist/
+          if-no-files-found: error
+
   # Before a release, and when started by hand.
   install:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-    needs: build
+    needs: [build, rpm]
     strategy:
       fail-fast: false
       matrix:
-        image: ['debian:trixie', 'fedora:latest', 'archlinux:latest']
+        include:
+          - { image: 'debian:trixie', file: tar.gz }
+          - { image: 'fedora:latest', file: tar.gz }
+          - { image: 'archlinux:latest', file: tar.gz }
+          - { image: 'debian:trixie', file: deb }
+          - { image: 'fedora:latest', file: rpm }
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: packages-amd64
+          pattern: packages-*
+          merge-multiple: true
           path: dist
-      - run: tests/clean-system.sh ${{ matrix.image }} dist/touchpad-speed-control-kde-x86_64.tar.gz
+      - run: |
+          tests/clean-system.sh ${{ matrix.image }} "$(ls dist/* | grep -E '(x86_64|amd64)\.${{ matrix.file }}$')"
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build, install]
+    needs: [build, rpm, install]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
