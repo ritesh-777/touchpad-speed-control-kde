@@ -1,0 +1,24 @@
+# Maintainer: ritesh-777
+pkgname=touchpad-speed-control-kde
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Same touchpad scroll speed in every app on KDE Plasma"
+arch=(x86_64 aarch64)
+url="https://github.com/ritesh-777/touchpad-speed-control-kde"
+license=(GPL-3.0-or-later)
+depends=(gcc-libs systemd-libs kwin plasma-workspace qt6-declarative kcmutils kcoreaddons)
+install=touchpad-speed-control-kde.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=(@SHA256@)
+
+build() {
+    make -C "$pkgname-$pkgver" touchpad-speed-control-kde kcm
+}
+
+check() {
+    make -C "$pkgname-$pkgver" test
+}
+
+package() {
+    bash "$pkgname-$pkgver/packaging/files.sh" "$pkgdir" /usr/lib/qt6/plugins
+}

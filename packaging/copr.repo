@@ -1,0 +1,10 @@
+[copr:copr.fedorainfracloud.org:ritesh-777:touchpad-speed-control-kde]
+name=Copr repo for touchpad-speed-control-kde owned by ritesh-777
+baseurl=https://download.copr.fedorainfracloud.org/results/ritesh-777/touchpad-speed-control-kde/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/ritesh-777/touchpad-speed-control-kde/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1

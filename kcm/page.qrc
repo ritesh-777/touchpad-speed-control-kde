@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/kcm/kcm_touchpadspeedcontrol">
+        <file>main.qml</file>
+        <file alias="Service.qml">../applet/contents/ui/Service.qml</file>
+    </qresource>
+</RCC>

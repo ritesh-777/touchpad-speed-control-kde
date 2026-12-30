@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Name": "Scrolling Speed",
+        "Description": "Touchpad scrolling speed of all apps together, or of one app at a time",
+        "Icon": "preferences-scroll",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-KDE-Keywords": "scroll,scrolling,speed,touchpad,trackpad,two-finger,app,brave,chrome",
+    "X-KDE-System-Settings-Parent-Category": "pointing-devices",
+    "X-KDE-Weight": 60
+}

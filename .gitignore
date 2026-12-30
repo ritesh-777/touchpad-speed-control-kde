@@ -1,0 +1,7 @@
+touchpad-speed-control-kde
+tests/run
+dist/
+site/
+kcm/*.so
+kcm/plugin.moc
+kcm/page.cpp

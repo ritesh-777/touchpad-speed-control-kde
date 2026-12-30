@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Touchpad Speed Control (service)
+Comment=Lets KWin allow the pictures and scrolls used to measure an app
+Exec=@PROGRAM@ serve
+Icon=input-touchpad
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

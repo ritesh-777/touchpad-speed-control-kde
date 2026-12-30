@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: touchpad-speed-control-kde
+Source: https://github.com/ritesh-777/touchpad-speed-control-kde
+
+Files: *
+Copyright: 2026 ritesh-777
+License: GPL-3.0-or-later
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3.

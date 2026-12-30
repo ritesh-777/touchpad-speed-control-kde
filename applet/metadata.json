@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "ritesh-777" }],
+        "Category": "System Information",
+        "Description": "Same touchpad scroll speed in every app",
+        "Icon": "input-touchpad",
+        "Id": "io.github.ritesh777.touchpadspeedcontrol",
+        "License": "GPL-3.0-or-later",
+        "Name": "Touchpad Speed Control",
+        "Version": "0.1.0",
+        "Website": "https://github.com/ritesh-777/touchpad-speed-control-kde"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

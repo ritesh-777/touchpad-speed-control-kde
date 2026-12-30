@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Touchpad Speed Control
+Comment=Same touchpad scroll speed in every app
+Exec=plasmawindowed io.github.ritesh777.touchpadspeedcontrol
+Icon=input-touchpad
+Categories=Settings;Qt;KDE;
+Keywords=scroll;scrolling;speed;touchpad;trackpad;brave;chrome;
+OnlyShowIn=KDE;

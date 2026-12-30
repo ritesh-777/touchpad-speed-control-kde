@@ -1,0 +1,88 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, os: ubuntu-24.04 }
+          - { arch: arm64, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
+    container: debian:trixie # has Plasma 6 and Qt 6.8
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends g++ make dpkg-dev gpg libsystemd-dev pkg-config qt6-base-dev qt6-declarative-dev libkf6kcmutils-dev libkf6coreaddons-dev libkf6config-dev libkf6i18n-dev
+      - run: make test
+      - name: The tag must match VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - run: packaging/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.arch }}
+          path: dist/
+          if-no-files-found: error
+
+  # Before a release, and when started by hand.
+  install:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:trixie', 'fedora:latest', 'archlinux:latest']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages-amd64
+          path: dist
+      - run: tests/clean-system.sh ${{ matrix.image }} dist/touchpad-speed-control-kde-x86_64.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, install]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    env:
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }} # the apt repository is made only when this is set
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: dist
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+      - name: Update repository for apt
+        if: env.SIGNING_KEY != ''
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends apt-utils
+          printf '%s' "$SIGNING_KEY" | gpg --batch --import
+          packaging/repo.sh
+      - uses: actions/upload-pages-artifact@v3
+        if: env.SIGNING_KEY != ''
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: env.SIGNING_KEY != ''
