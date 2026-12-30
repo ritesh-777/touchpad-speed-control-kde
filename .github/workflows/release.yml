@@ -34,15 +34,18 @@ jobs:
           if-no-files-found: error
 
   rpm:
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
     container: fedora:latest
     steps:
       - run: dnf install -yq git rpm-build make gcc-c++ systemd-devel pkgconf-pkg-config qt6-rpm-macros qt6-qtbase-devel qt6-qtdeclarative-devel kf6-kcmutils-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-ki18n-devel
       - uses: actions/checkout@v4
-      - run: mkdir out dist && bash packaging/srpm.sh out && rpmbuild --rebuild --define "_rpmdir $PWD/out" out/*.src.rpm && cp out/x86_64/touchpad-speed-control-kde-[0-9]*.rpm dist/
+      - run: mkdir out dist && bash packaging/srpm.sh out && rpmbuild --rebuild --define "_rpmdir $PWD/out" out/*.src.rpm && cp out/$(uname -m)/touchpad-speed-control-kde-[0-9]*.rpm dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: packages-rpm
+          name: packages-rpm-${{ matrix.os }}
           path: dist/
           if-no-files-found: error
 
@@ -53,13 +56,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { image: 'debian:trixie', file: tar.gz }
-          - { image: 'fedora:latest', file: tar.gz }
-          - { image: 'archlinux:latest', file: tar.gz }
-          - { image: 'debian:trixie', file: deb }
-          - { image: 'fedora:latest', file: rpm }
-    runs-on: ubuntu-24.04
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        image: ['debian:trixie', 'fedora:latest', 'archlinux:latest']
+        file: [tar.gz, deb, rpm]
+        exclude:
+          - { image: 'debian:trixie', file: rpm }
+          - { image: 'fedora:latest', file: deb }
+          - { image: 'archlinux:latest', file: deb }
+          - { image: 'archlinux:latest', file: rpm }
+          - { image: 'archlinux:latest', os: ubuntu-24.04-arm } # Arch itself has no ARM version
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +75,7 @@ jobs:
           merge-multiple: true
           path: dist
       - run: |
-          tests/clean-system.sh ${{ matrix.image }} "$(ls dist/* | grep -E '(x86_64|amd64)\.${{ matrix.file }}$')"
+          tests/clean-system.sh ${{ matrix.image }} "$(ls dist/* | grep -E "($(uname -m)|$(dpkg --print-architecture))\.${{ matrix.file }}$")"
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
